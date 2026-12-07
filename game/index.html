@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Salvage — Space Exploration</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<div id="hud-top">
+  <div id="hud-title">
+    <div id="game-name">STARFALL SALVAGE</div>
+    <div id="game-scope">8 PLANETS • 24 SITES • 6 RESOURCES • 12 MISSIONS</div>
+  </div>
+  <div id="hud-resources">
+    <div class="res-chip"><span class="res-glyph" style="color:#f0a44e">◆</span><span class="res-label">ORE</span><span class="res-value" id="res-ore">0</span></div>
+    <div class="res-chip"><span class="res-glyph" style="color:#7fd4ff">◇</span><span class="res-label">ICE</span><span class="res-value" id="res-ice">0</span></div>
+    <div class="res-chip"><span class="res-glyph" style="color:#b78cff">○</span><span class="res-label">GAS</span><span class="res-value" id="res-gas">0</span></div>
+    <div class="res-chip"><span class="res-glyph" style="color:#d7dee8">■</span><span class="res-label">ALLOY</span><span class="res-value" id="res-alloy">0</span></div>
+    <div class="res-chip"><span class="res-glyph" style="color:#ffd94d">✦</span><span class="res-label">RELIC</span><span class="res-value" id="res-relic">0</span></div>
+    <div class="res-chip"><span class="res-glyph" style="color:#5cff9d">▣</span><span class="res-label">DATA</span><span class="res-value" id="res-data">0</span></div>
+  </div>
+  <div id="hud-right">
+    <div id="mult-badge">SLINGSHOT ×1</div>
+    <div id="fuel-box">
+      <div id="fuel-label">FUEL <span id="fuel-text">100 / 100</span></div>
+      <div id="fuel-bar"><div id="fuel-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="progress-line">PLANETS 0/8 • SITES 0/24 • MISSIONS 0/12 • ORE-EQ 0 / 12,000</div>
+
+<div id="missions-panel">
+  <div class="panel-head">MISSIONS <span id="missions-count">0/12</span></div>
+  <div id="missions-list"></div>
+</div>
+
+<div id="log-panel">
+  <div class="panel-head">DISCOVERY LOG</div>
+  <div id="log-list"></div>
+</div>
+
+<div id="scan-panel"></div>
+
+<div id="banner">
+  <div id="banner-title"></div>
+  <div id="banner-sub"></div>
+</div>
+
+<div id="help-bar">WASD / ARROWS thrust &nbsp;•&nbsp; CLICK planet or site to scan &nbsp;•&nbsp; E salvage &nbsp;•&nbsp; R refine 10 ICE → +25 fuel &nbsp;•&nbsp; SCROLL zoom &nbsp;•&nbsp; ESC close</div>
+
+<div id="win-overlay">
+  <div id="win-card">
+    <div id="win-kicker">SOLAREK SYSTEM — SALVAGE RUN COMPLETE</div>
+    <div id="win-title">MISSION COMPLETE</div>
+    <div id="win-reason"></div>
+    <div id="win-score-label">FINAL SCORE</div>
+    <div id="win-score">0</div>
+    <div id="win-stats"></div>
+    <div id="win-foot">Press R to fly again — or keep exploring the system.</div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
